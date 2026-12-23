@@ -97,6 +97,11 @@ details[open] summary::after{transform:translateY(5px) rotate(225deg)}
 details p{padding:0 36px 18px 0;color:var(--soft)}
 code{font:.92em Consolas,monospace;overflow-wrap:anywhere;color:var(--cream)}
 
+.made{background:var(--cream);color:var(--ink)}
+.made .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 64px;align-items:start}
+.made p{font-size:clamp(20px,2vw,25px);line-height:1.45}
+.made p+p{margin-top:14px;font-size:17px}
+
 .join{background:var(--discord);color:#fff}
 .join .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center}
 .join p{margin-top:12px;font-size:19px}
@@ -116,7 +121,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
 @media(max-width:820px){
  header nav{display:none}header .btn{margin-left:auto}
  .hero>img{aspect-ratio:4/3}
- .see .top,.mode,.mode:nth-of-type(even),.faq .in,.join .in{grid-template-columns:minmax(0,1fr)}
+ .see .top,.mode,.mode:nth-of-type(even),.faq .in,.made .in,.join .in{grid-template-columns:minmax(0,1fr)}
  .facts,.get ol{grid-template-columns:minmax(0,1fr)}
  .mode:nth-of-type(even) img{order:0}
 }
@@ -203,6 +208,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
  </div>
 </div></section>
 
+<section class="band made" id="claude"><div class="in">
+ <h2>Made entirely with Claude</h2>
+ <div><p>Everything here was made with Claude, Anthropic's AI: the mod, the installer and this page. I don't take any credit for it. I'm just happy that it turned out to be possible.</p><p>Dragosh200</p></div>
+</div></section>
+
 <section class="band join"><div class="in">
  <div><h2>Find someone to breach against</h2><p>Set up matches, report bugs and hear about new versions on Discord.</p></div>
  <a class="btn" href="https://discord.gg/X4han8y8YN"><svg aria-hidden="true"><use href="#dc"/></svg>Join the Discord</a>
@@ -210,7 +220,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
 </main>
 
 <footer><div class="in">
- <p>Unofficial fan project, not affiliated with or endorsed by the developers of Door Kickers 2. Game artwork belongs to its owners.</p>
+ <p>Unofficial fan project, not affiliated with or endorsed by the developers of Door Kickers 2 or Anthropic. Game artwork belongs to its owners.</p>
  <nav><a href="https://github.com/Dragosh200/dk2-pvp">GitHub</a><a href="https://github.com/Dragosh200/dk2-pvp/releases">All versions</a><a href="https://github.com/Dragosh200/dk2-pvp/issues">Report a problem</a></nav>
 </div></footer>
 

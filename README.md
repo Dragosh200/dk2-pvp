@@ -47,4 +47,10 @@ The program is new and not digitally signed, so Windows does not recognize it. I
 - To remove it, delete the desktop shortcut and the folder `%LOCALAPPDATA%\DK2-PvP`.
 - Prefer not to install? Extract the whole [zip](https://github.com/Dragosh200/dk2-pvp/releases/latest/download/DK2-PvP.zip) and run `loader.exe` from it.
 
-Not affiliated with or endorsed by the developers of Door Kickers 2. Game artwork belongs to its owners.
+## Made entirely with Claude
+
+Everything here was made with [Claude](https://claude.com), Anthropic's AI: the mod, the installer and the website. I don't take any credit for it. I'm just happy that it turned out to be possible.
+
+---
+
+Not affiliated with or endorsed by the developers of Door Kickers 2 or Anthropic. Game artwork belongs to its owners.
