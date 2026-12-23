@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DK2 PvP: player versus player for Door Kickers 2</title>
-<meta name="description" content="A free, unofficial mod that turns Door Kickers 2 co-op into player versus player. You only see the opponents your own troops can see. Last side standing wins.">
+<meta name="description" content="A free, unofficial mod that turns Door Kickers 2 co-op into player versus player, against friends or a bot. You only see the opponents your own troops can see. Last side standing wins.">
 <meta name="theme-color" content="#18100a">
 <link rel="canonical" href="https://dragosh200.github.io/dk2-pvp/">
 <link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dragosh200.github.io/dk2-pvp/">
 <meta property="og:title" content="DK2 PvP: player versus player for Door Kickers 2">
-<meta property="og:description" content="Free, unofficial mod. You only see the opponents your own troops can see. Open the page and try it: drag the troops around the map.">
+<meta property="og:description" content="Free, unofficial mod. Play against friends or a bot, and only see the opponents your own troops can see. Open the page and try it: drag the troops around the map.">
 <meta property="og:image" content="https://dragosh200.github.io/dk2-pvp/img/preview-demo.jpg">
 <meta property="og:image:alt" content="Interactive map of a house in fog: two blue troops light up the rooms they can see and reveal two orange opponents.">
 <meta property="og:image:width" content="1280">
@@ -150,7 +150,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
  <div class="txt"><div>
   <img class="logo" src="img/logo.webp" width="900" height="756" alt="" style="width:190px">
   <h1>Door Kickers&nbsp;2, player versus player</h1>
-  <p>Your squad against another player's, on the game's own missions. You only see the opponents your troops can see. Last side standing wins.</p>
+  <p>Your squad against a friend's or a bot's, on the game's own missions. You only see the opponents your troops can see. Last side standing wins.</p>
   <div class="btns">
    <a class="btn" href="https://github.com/Dragosh200/dk2-pvp/releases/latest/download/DK2-PvP-Setup.exe"><svg aria-hidden="true"><use href="#dl"/></svg>Download for Windows</a>
    <a class="btn dc" href="https://discord.gg/X4han8y8YN"><svg aria-hidden="true"><use href="#dc"/></svg>Join the Discord</a>
@@ -178,9 +178,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
  <h2>Three ways to play</h2>
  <p>The host picks the mode on the deploy screen, right next to the start button.</p>
  <article class="mode"><img src="img/mode-team.webp" width="1200" height="750" loading="lazy" alt="A blue squad and an orange squad on opposite sides of a house.">
-  <div><h3>Team vs Team</h3><p>Every player deploys a squad in their own start area, and every squad is its own side. There is no time limit: the match ends when one side is left.</p><p>From 2 players</p></div></article>
+  <div><h3>Team vs Team</h3><p>Every player deploys a squad in their own start area, and every squad is its own side. There is no time limit: the match ends when one side is left.</p><p>From 2 players, or alone against a bot</p></div></article>
  <article class="mode"><img src="img/mode-terrorists.webp" width="1200" height="750" loading="lazy" alt="Enemies in every room of an orange house, with blue troops waiting at two entrances.">
-  <div><h3>Terrorists</h3><p>One player commands every enemy on the map and deploys nothing. The others have to breach a house where somebody is thinking about every corner.</p><p>One defender, everyone else attacks</p></div></article>
+  <div><h3>Terrorists</h3><p>One player commands every enemy on the map and deploys nothing. The others have to breach a house where somebody is thinking about every corner.</p><p>One defender, everyone else attacks. Alone, a bot takes either side</p></div></article>
  <article class="mode"><img src="img/mode-coop.webp" width="1200" height="750" loading="lazy" alt="Three squads in different colours clearing the same house.">
   <div><h3>Co-op</h3><p>Everybody together against the map's enemies. Each player brings a squad and commands only that squad, while seeing the others' troops, vision and plans.</p><p>2 to 4 players</p></div></article>
 </div></section>
@@ -190,7 +190,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
  <ol>
   <li><h3>Install</h3><p>Run DK2-PvP-Setup.exe and choose Yes. It puts a Door Kickers 2 PvP shortcut on your desktop.</p></li>
   <li><h3>Start from the shortcut</h3><p>It opens the game through Steam and turns the mod on. No game file is changed.</p></li>
-  <li><h3>Invite and deploy</h3><p>Host a private or friends-only co-op game, invite the other player and pick a normal mission.</p></li>
+  <li><h3>Invite and deploy</h3><p>Host a private or friends-only co-op game, invite the other player and pick a normal mission. Playing alone? Start without inviting anybody and a bot takes the other side.</p></li>
  </ol>
  <div class="btns">
   <a class="btn" href="https://github.com/Dragosh200/dk2-pvp/releases/latest/download/DK2-PvP-Setup.exe"><svg aria-hidden="true"><use href="#dl"/></svg>Download for Windows</a>
@@ -203,6 +203,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
  <div><h2>Good to know</h2><p>This is an early test version. It has mostly been tested solo, so reports from full matches between two PCs help the most.</p></div>
  <div>
   <details open><summary>Windows says "Windows protected your PC"</summary><p>The program is new and not digitally signed, so Windows does not recognize it. If you downloaded it from here and want to run it, choose More info, then Run anyway. Do not turn off your antivirus for it.</p></details>
+  <details><summary>How does the bot work?</summary><p>It fills in when you host alone in Terrorists or Team vs Team; the buttons on the deploy screen choose its side or turn it off. In Terrorists you can command the enemies while the bot attacks with the troops you deploy, or the other way round. It only knows what its own troops see and hear, has no aim or health bonus, and learns from its matches. It is new, and Team vs Team against it still needs testing.</p></details>
   <details><summary>What does the mod do to my game?</summary><p>It is a native code mod, loaded into the running game's memory with the same rights as the game. No game file is changed. Only install it if you trust this page.</p></details>
   <details><summary>Can I still play without it?</summary><p>Yes. Start the game from Steam as usual and the mod stays off.</p></details>
   <details><summary>How does it update?</summary><p>At start, the loader checks GitHub for a new version and installs it only if its signature is valid. Your settings in <code>dk2pvp.ini</code> are kept.</p></details>
