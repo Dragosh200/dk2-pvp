@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DK2 PvP: player versus player for Door Kickers 2</title>
+<meta name="description" content="A free, unofficial mod that turns Door Kickers 2 co-op into player versus player. You only see the opponents your own troops can see. Last side standing wins.">
+<meta name="theme-color" content="#18100a">
+<link rel="canonical" href="https://dragosh200.github.io/dk2-pvp/">
+<link rel="icon" type="image/png" sizes="64x64" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dragosh200.github.io/dk2-pvp/">
+<meta property="og:title" content="DK2 PvP: player versus player for Door Kickers 2">
+<meta property="og:description" content="Free, unofficial mod. You only see the opponents your own troops can see. Last side standing wins.">
+<meta property="og:image" content="https://dragosh200.github.io/dk2-pvp/img/preview.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Bebas+Neue&display=swap">
+<style>
+:root{color-scheme:dark;--dark:#18100a;--dark2:#241810;--cream:#ffe8cf;--soft:#d9c3ab;--orange:#f08c2d;--blue:#0f3658;--sky:#5cb2f0;--discord:#5865f2;--ink:#24170d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--dark);color:var(--cream);font:17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:"Bebas Neue",Bahnschrift,Impact,sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,5.4vw,76px)}
+h2{font-size:clamp(36px,4.2vw,56px)}
+h3{font-size:30px}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+
+header{position:sticky;top:0;z-index:5;background:var(--dark);display:flex;align-items:center;gap:8px 28px;padding:8px max(5vw,16px)}
+header img{height:44px;width:auto}
+header nav{display:flex;gap:28px;margin-left:auto}
+header nav a{text-decoration:none;padding:10px 0;font-weight:500}
+header nav a:hover{color:var(--orange)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:8px 26px;border-radius:6px;font-weight:600;font-size:19px;text-decoration:none;background:var(--orange);color:var(--ink);transition:filter .15s}
+.btn:hover{filter:brightness(1.12)}
+.btn svg{width:24px;height:24px;fill:currentColor;flex:none}
+.btn.dc{background:var(--discord);color:#fff}
+.btn.sm{min-height:44px;font-size:16px;padding:6px 18px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+
+.hero{position:relative;display:grid;align-items:center;min-height:min(720px,calc(100vh - 60px));overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dark) 22%,rgba(24,16,10,.9) 40%,rgba(24,16,10,0) 62%)}
+.hero .txt{position:relative;z-index:1;padding:48px max(5vw,16px)}
+.hero .txt>div{max-width:540px;display:grid;gap:22px}
+.hero .txt p{font-size:20px}
+.hero small{font-size:15px;color:var(--soft)}
+
+.see{background:var(--blue)}
+.see .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px clamp(24px,4vw,56px);align-items:center}
+.see .top p{margin:16px 0 24px;font-size:18px}
+.sides{display:inline-flex;background:#0a2540;border-radius:6px;padding:4px}
+.sides button{font:600 16px Barlow,"Segoe UI",sans-serif;color:var(--cream);background:none;border:0;border-radius:4px;min-height:44px;padding:0 18px;cursor:pointer}
+.sides button[aria-pressed=true]{background:var(--sky);color:#08213a}
+.sides button+button[aria-pressed=true]{background:var(--orange);color:var(--ink)}
+canvas{display:block;width:100%;aspect-ratio:1040/672;border-radius:8px;touch-action:pan-y;cursor:grab;background:#0a2540 url(img/map.webp) center/cover}
+canvas.drag{cursor:grabbing}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin-top:12px;font-size:15px;color:#bcd6ea}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:36px}
+.facts b{display:block;font-size:19px;font-weight:600}
+
+.modes{background:var(--cream);color:var(--ink)}
+.modes .in>p{margin:14px 0 36px;font-size:18px}
+.mode{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px clamp(24px,5vw,72px);align-items:center}
+.mode+.mode{margin-top:clamp(28px,4vw,48px)}
+.mode:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.mode:nth-of-type(even) img{order:1}
+.mode img{border-radius:8px;width:100%}
+.mode h3{font-size:clamp(32px,3.4vw,44px);margin-bottom:12px}
+.mode p+p{margin-top:12px;font-weight:600}
+
+.get{background:var(--orange);color:var(--ink)}
+.get ol{list-style:none;margin:36px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px}
+.get li{border-top:3px solid var(--ink);padding-top:16px}
+.get h3{margin-bottom:8px}
+.get .btn:not(.dc){background:var(--ink);color:var(--cream)}
+.need{margin-top:24px;font-weight:500}
+
+.faq .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 64px;align-items:start}
+.faq .in>div>p{margin-top:14px;color:var(--soft)}
+details{border-bottom:1px solid #4a3524}
+details:first-child{border-top:1px solid #4a3524}
+summary{cursor:pointer;padding:16px 36px 16px 0;font-weight:600;font-size:19px;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:24px;width:10px;height:10px;border:solid var(--orange);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .15s}
+details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+details p{padding:0 36px 18px 0;color:var(--soft)}
+code{font:.92em Consolas,monospace;overflow-wrap:anywhere;color:var(--cream)}
+
+.join{background:var(--discord);color:#fff}
+.join .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center}
+.join p{margin-top:12px;font-size:19px}
+.join .btn{background:#fff;color:#3440c4}
+footer{padding:32px max(5vw,16px);font-size:15px;color:var(--soft)}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer p{max-width:70ch}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+
+@media(max-width:1080px){
+ .hero{display:block;min-height:0}
+ .hero>img{position:static;height:auto;aspect-ratio:2/1}
+ .hero::after{display:none}
+ .hero .txt{padding-block:28px 48px}.hero .txt>div{max-width:none}
+ .hero .logo{display:none}
+}
+@media(max-width:820px){
+ header nav{display:none}header .btn{margin-left:auto}
+ .hero>img{aspect-ratio:4/3}
+ .see .top,.mode,.mode:nth-of-type(even),.faq .in,.join .in{grid-template-columns:minmax(0,1fr)}
+ .facts,.get ol{grid-template-columns:minmax(0,1fr)}
+ .mode:nth-of-type(even) img{order:0}
+}
+@media(max-width:480px){.btns .btn,.join .btn{width:100%}.sides{display:flex}.sides button{flex:1;padding:0 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="dl" viewBox="0 0 24 24"><path d="M10 2h4v9h5l-7 7-7-7h5zM3 19h18v3H3z"/></symbol>
+<symbol id="dc" viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189z"/></symbol>
+</svg>
+
+<header>
+ <a href="#top" aria-label="DK2 PvP, top of page"><img src="img/logo.webp" width="900" height="756" alt="DK2 PvP"></a>
+ <nav><a href="#vision">Fog of war</a><a href="#modes">Modes</a><a href="#install">Install</a><a href="#questions">Questions</a></nav>
+ <a class="btn dc sm" href="https://discord.gg/jDzMYpHvg"><svg aria-hidden="true"><use href="#dc"/></svg>Discord</a>
+</header>
+
+<main id="top">
+<section class="hero">
+ <img src="img/hero.webp" width="2200" height="1200" alt="Top-down map of a house split in two: a blue squad holds the left side, an orange squad the right side." fetchpriority="high">
+ <div class="txt"><div>
+  <img class="logo" src="img/logo.webp" width="900" height="756" alt="" style="width:190px">
+  <h1>Door Kickers&nbsp;2, player versus player</h1>
+  <p>Your squad against another player's, on the game's own missions. You only see the opponents your troops can see. Last side standing wins.</p>
+  <div class="btns">
+   <a class="btn" href="https://github.com/Dragosh200/dk2-pvp/releases/latest/download/DK2-PvP-Setup.exe"><svg aria-hidden="true"><use href="#dl"/></svg>Download for Windows</a>
+   <a class="btn dc" href="https://discord.gg/jDzMYpHvg"><svg aria-hidden="true"><use href="#dc"/></svg>Join the Discord</a>
+  </div>
+  <small>Free, unofficial mod<span id="ver"></span>. For Door Kickers 2 version 1.16.00 (r17295) on Steam.</small>
+ </div></div>
+</section>
+
+<section class="band see" id="vision"><div class="in">
+ <div class="top">
+  <div><h2>If your squad can't see them, neither can you</h2>
+  <p>Drag your troops around the house. Opponents show up only while one of your own has a clear line of sight. Then switch sides to see what the other player sees.</p>
+  <div class="sides" role="group" aria-label="Whose screen to show"><button type="button" id="side-blue" aria-pressed="true">Blue's screen</button><button type="button" id="side-orange" aria-pressed="false">Orange's screen</button></div></div>
+ <div><canvas id="demo" tabindex="0" role="img" aria-label="Interactive map: drag a troop, or use the arrow keys, and opponents appear only when in line of sight."></canvas>
+ <div class="cap"><span id="spotted" aria-live="polite"></span><span>Simplified demo on a real map, not match footage</span></div></div>
+ </div>
+ <div class="facts">
+  <p><b>Plans stay private</b>You never see the paths your opponent has drawn.</p>
+  <p><b>Shots give a rough direction</b>Fire from the fog is heard only roughly, not from the exact spot.</p>
+  <p><b>Two different endings</b>The winner sees Mission Completed, everyone else Mission Lost.</p>
+ </div>
+</div></section>
+
+<section class="band modes" id="modes"><div class="in">
+ <h2>Three ways to play</h2>
+ <p>The host picks the mode on the deploy screen, right next to the start button.</p>
+ <article class="mode"><img src="img/mode-team.webp" width="1200" height="750" loading="lazy" alt="A blue squad and an orange squad on opposite sides of a house.">
+  <div><h3>Team vs Team</h3><p>Every player deploys a squad in their own start area, and every squad is its own side. There is no time limit: the match ends when one side is left.</p><p>From 2 players</p></div></article>
+ <article class="mode"><img src="img/mode-terrorists.webp" width="1200" height="750" loading="lazy" alt="Enemies in every room of an orange house, with blue troops waiting at two entrances.">
+  <div><h3>Terrorists</h3><p>One player commands every enemy on the map and deploys nothing. The others have to breach a house where somebody is thinking about every corner.</p><p>One defender, everyone else attacks</p></div></article>
+ <article class="mode"><img src="img/mode-coop.webp" width="1200" height="750" loading="lazy" alt="Three squads in different colours clearing the same house.">
+  <div><h3>Co-op</h3><p>Everybody together against the map's enemies. Each player brings a squad and commands only that squad, while seeing the others' troops, vision and plans.</p><p>2 to 4 players</p></div></article>
+</div></section>
+
+<section class="band get" id="install"><div class="in">
+ <h2>Playing in three steps</h2>
+ <ol>
+  <li><h3>Install</h3><p>Run DK2-PvP-Setup.exe and choose Yes. It puts a Door Kickers 2 PvP shortcut on your desktop.</p></li>
+  <li><h3>Start from the shortcut</h3><p>It opens the game through Steam and turns the mod on. No game file is changed.</p></li>
+  <li><h3>Invite and deploy</h3><p>Host a private or friends-only co-op game, invite the other player and pick a normal mission.</p></li>
+ </ol>
+ <div class="btns">
+  <a class="btn" href="https://github.com/Dragosh200/dk2-pvp/releases/latest/download/DK2-PvP-Setup.exe"><svg aria-hidden="true"><use href="#dl"/></svg>Download the installer</a>
+  <a class="btn" href="https://github.com/Dragosh200/dk2-pvp/releases/latest/download/DK2-PvP.zip">Zip, no install</a>
+ </div>
+ <p class="need">Every player needs the mod and the same game version, 1.16.00 (r17295). On any other version the mod does not turn on.</p>
+</div></section>
+
+<section class="band faq" id="questions"><div class="in">
+ <div><h2>Good to know</h2><p>This is an early test version. It has mostly been tested solo, so reports from full matches between two PCs help the most.</p></div>
+ <div>
+  <details open><summary>Windows says "Windows protected your PC"</summary><p>The program is new and not digitally signed, so Windows does not recognize it. If you downloaded it from here and want to run it, choose More info, then Run anyway. Do not turn off your antivirus for it.</p></details>
+  <details><summary>What does the mod do to my game?</summary><p>It is a native code mod, loaded into the running game's memory with the same rights as the game. No game file is changed. Only install it if you trust this page.</p></details>
+  <details><summary>Can I still play without it?</summary><p>Yes. Start the game from Steam as usual and the mod stays off.</p></details>
+  <details><summary>How does it update?</summary><p>At start, the loader checks GitHub for a new version and installs it only if its signature is valid. Your settings in <code>dk2pvp.ini</code> are kept.</p></details>
+  <details><summary>Which missions work?</summary><p>Normal missions. Campaigns are not playable in co-op, which is a limit of the game itself. The mod also does not run in the game's sandbox (<code>DoorKickers2_sandbox.exe</code>).</p></details>
+  <details><summary>How do I remove it?</summary><p>Delete the desktop shortcut and the folder <code>%LOCALAPPDATA%\DK2-PvP</code>.</p></details>
+ </div>
+</div></section>
+
+<section class="band join"><div class="in">
+ <div><h2>Find someone to breach against</h2><p>Set up matches, report bugs and hear about new versions on Discord.</p></div>
+ <a class="btn" href="https://discord.gg/jDzMYpHvg"><svg aria-hidden="true"><use href="#dc"/></svg>Join the Discord</a>
+</div></section>
+</main>
+
+<footer><div class="in">
+ <p>Unofficial fan project, not affiliated with or endorsed by the developers of Door Kickers 2. Game artwork belongs to its owners.</p>
+ <nav><a href="https://github.com/Dragosh200/dk2-pvp">GitHub</a><a href="https://github.com/Dragosh200/dk2-pvp/releases">All versions</a><a href="https://github.com/Dragosh200/dk2-pvp/issues">Report a problem</a></nav>
+</div></footer>
+
+<script>
+{
+// Line-of-sight demo. Coordinates are pixels of the map screenshot; the picture shows 440..1480 x 205..877.
+const X0=440,Y0=205,W=1040,H=672,R=19;
+const h=(y,...p)=>p.map(([a,b])=>[a,y,b,y]),v=(x,...p)=>p.map(([a,b])=>[x,a,x,b]);
+const walls=[...h(324,[612,884],[928,1150],[1205,1308]),...h(758,[612,715],[770,992],[1036,1308]),
+ ...v(612,[324,405],[458,605],[650,758]),...v(1308,[324,432],[474,624],[676,758]),
+ ...v(830,[324,388],[432,684],[726,758]),...v(1090,[324,356],[398,650],[694,758]),
+ ...h(540,[612,742],[785,830],[1090,1135],[1177,1308]),...v(960,[480,600])];
+const edges=[...walls,...h(Y0,[X0,X0+W]),...h(Y0+H,[X0,X0+W]),...v(X0,[Y0,Y0+H]),...v(X0+W,[Y0,Y0+H])];
+const pic=n=>{const i=new Image;i.onload=()=>draw();i.src=`img/${n}.webp`;return i};
+const map=pic('map');
+const T=[{s:0,x:560,y:628,f:pic('troop1')},{s:0,x:700,y:430,f:pic('troop2')},
+ {s:1,x:905,y:700,f:pic('troop3')},{s:1,x:1200,y:470,f:pic('troop4')},{s:1,x:1010,y:400,f:pic('troop5')}];
+const ring=['#5cb2f0','#f08c2d'],name=['Blue','Orange'];
+const cv=document.getElementById('demo'),c=cv.getContext('2d'),fog=document.createElement('canvas'),g=fog.getContext('2d');
+const btn=[document.getElementById('side-blue'),document.getElementById('side-orange')],out=document.getElementById('spotted');
+let side=0,sel=T[0],held=null,k=1,auto=!matchMedia('(prefers-reduced-motion:reduce)').matches,near=false;
+
+// distance along a ray to the closest wall
+function cast(x,y,dx,dy,list){let m=Infinity;
+ for(const [ax,ay,bx,by] of list){const ex=bx-ax,ey=by-ay,d=dx*ey-dy*ex;if(Math.abs(d)<1e-9)continue;
+  const t=((ax-x)*ey-(ay-y)*ex)/d,u=((ax-x)*dy-(ay-y)*dx)/d;if(t>0&&t<m&&u>=0&&u<=1)m=t}
+ return m}
+const sees=(a,b)=>cast(a.x,a.y,b.x-a.x,b.y-a.y,walls)>1;
+function area(p){const an=[];
+ for(const [ax,ay,bx,by] of edges)for(const [x,y] of [[ax,ay],[bx,by]]){const a=Math.atan2(y-p.y,x-p.x);an.push(a-1e-4,a,a+1e-4)}
+ return an.sort((a,b)=>a-b).map(a=>{const dx=Math.cos(a),dy=Math.sin(a),t=cast(p.x,p.y,dx,dy,edges);return t<Infinity?[p.x+dx*(t+6),p.y+dy*(t+6)]:[p.x,p.y]})}
+
+function draw(){
+ if(!cv.width)return;
+ const own=T.filter(t=>t.s===side),foe=T.filter(t=>t.s!==side),seen=foe.filter(f=>own.some(o=>sees(o,f)));
+ c.setTransform(1,0,0,1,0,0);
+ c.clearRect(0,0,cv.width,cv.height);
+ if(map.complete&&map.naturalWidth)c.drawImage(map,0,0,cv.width,cv.height);
+ g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.clearRect(0,0,fog.width,fog.height);
+ g.fillStyle='rgba(5,14,26,.8)';g.fillRect(0,0,fog.width,fog.height);
+ g.globalCompositeOperation='destination-out';g.setTransform(k,0,0,k,-X0*k,-Y0*k);
+ for(const o of own){g.beginPath();for(const [x,y] of area(o))g.lineTo(x,y);g.fill()}
+ c.drawImage(fog,0,0);
+ c.setTransform(k,0,0,k,-X0*k,-Y0*k);
+ for(const t of [...seen,...own]){
+  c.fillStyle='rgba(0,0,0,.5)';c.beginPath();c.arc(t.x,t.y+4,R+2,0,7);c.fill();
+  c.save();c.beginPath();c.arc(t.x,t.y,R,0,7);c.fillStyle='#120c08';c.fill();c.clip();
+  if(t.f.complete&&t.f.naturalWidth)c.drawImage(t.f,t.x-R,t.y-R,R*2,R*2);c.restore();
+  c.lineWidth=4;c.strokeStyle=ring[t.s];c.beginPath();c.arc(t.x,t.y,R,0,7);c.stroke();
+  if(t===sel&&t.s===side){c.lineWidth=2;c.strokeStyle='#fff';c.beginPath();c.arc(t.x,t.y,R+6,0,7);c.stroke()}
+ }
+ const s=`${name[side]} sees ${seen.length} of ${foe.length} opponents`;if(out.textContent!==s)out.textContent=s;
+}
+function size(){const w=cv.clientWidth,d=Math.min(devicePixelRatio||1,2);if(!w)return;
+ cv.width=fog.width=Math.round(w*d);cv.height=fog.height=Math.round(w*d*H/W);k=cv.width/W;draw()}
+const box=new ResizeObserver(size);box.observe(cv);
+
+const at=e=>{const r=cv.getBoundingClientRect();return[X0+(e.clientX-r.left)/r.width*W,Y0+(e.clientY-r.top)/r.height*H]};
+const move=(t,x,y)=>{t.x=Math.max(X0+R,Math.min(X0+W-R,x));t.y=Math.max(Y0+R,Math.min(Y0+H-R,y));draw()};
+const pick=(x,y)=>T.filter(t=>t.s===side).map(t=>[Math.hypot(t.x-x,t.y-y),t]).sort((a,b)=>a[0]-b[0])[0];
+cv.addEventListener('pointerdown',e=>{const [x,y]=at(e),[d,t]=pick(x,y);auto=false;if(d>60)return;sel=held=t;cv.setPointerCapture(e.pointerId);cv.classList.add('drag');draw()});
+cv.addEventListener('pointermove',e=>{if(held)move(held,...at(e))});
+for(const n of ['pointerup','pointercancel'])cv.addEventListener(n,()=>{held=null;cv.classList.remove('drag')});
+// a finger on a troop drags it; anywhere else it scrolls the page
+cv.addEventListener('touchstart',e=>{if(pick(...at(e.touches[0]))[0]<=60)e.preventDefault()},{passive:false});
+cv.addEventListener('keydown',e=>{const d={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key];if(!d)return;e.preventDefault();auto=false;move(sel,sel.x+d[0],sel.y+d[1])});
+btn.forEach((b,i)=>b.addEventListener('click',()=>{side=i;auto=false;sel=T.find(t=>t.s===i);btn.forEach((q,j)=>q.setAttribute('aria-pressed',j===i));draw()}));
+
+// until somebody touches it, one blue troop walks through the house and back
+const way=[[560,628],[660,628],[770,600],[800,704],[880,650],[880,560],[900,450],[1000,440],[1040,378],[1130,378]];
+let leg=0,dir=1,last=0,rest=0;
+function step(now){
+ if(!auto||!near)return;
+ const dt=Math.min(50,now-last);last=now;
+ if(rest>0)rest-=dt;else{
+  const [x,y]=way[leg+dir],t=T[0],d=Math.hypot(x-t.x,y-t.y),m=dt*.075;
+  if(d<=m){t.x=x;t.y=y;leg+=dir;rest=250;if(!way[leg+dir]){dir=-dir;rest=1500}}else{t.x+=(x-t.x)/d*m;t.y+=(y-t.y)/d*m}
+  draw()}
+ requestAnimationFrame(step)}
+const eye=new IntersectionObserver(([e])=>{const was=near;near=e.isIntersecting;if(near&&!was&&auto){last=performance.now();requestAnimationFrame(step)}});
+eye.observe(cv);
+
+fetch('https://api.github.com/repos/Dragosh200/dk2-pvp/releases/latest').then(r=>r.ok?r.json():0).then(r=>{if(r&&r.tag_name)document.getElementById('ver').textContent=', '+r.tag_name}).catch(()=>{});
+}
+</script>
+</body>
+</html>

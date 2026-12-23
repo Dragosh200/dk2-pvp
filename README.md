@@ -1,14 +1,37 @@
-# Door Kickers 2 PvP (unofficial test mod)
+<p align="center">
+  <a href="https://dragosh200.github.io/dk2-pvp/"><img src="docs/img/banner.jpg" alt="DK2 PvP: a house split between a blue squad and an orange squad"></a>
+</p>
 
-In co-op, each player's troops become a separate side: you only see opponents your own troops can see, you can shoot each other, and the last side standing wins.
+<h1 align="center">Door Kickers 2, player versus player</h1>
 
-## [⬇ Download the installer](https://github.com/Dragosh200/dk2-pvp/releases/latest/download/DK2-PvP-Setup.exe)
+<p align="center">Your squad against another player's, on the game's own missions.<br>You only see the opponents your troops can see. Last side standing wins.</p>
+
+<p align="center">
+  <a href="https://github.com/Dragosh200/dk2-pvp/releases/latest/download/DK2-PvP-Setup.exe"><img src="docs/img/button-download.png" height="54" alt="Download for Windows"></a>
+  &nbsp;
+  <a href="https://discord.gg/jDzMYpHvg"><img src="docs/img/button-discord.png" height="54" alt="Join the Discord"></a>
+</p>
+
+<p align="center"><a href="https://dragosh200.github.io/dk2-pvp/"><b>Website with an interactive demo</b></a></p>
+
+Free, unofficial and still an early test version. Reports from full matches between two PCs help the most.
+
+## Modes
+
+The host picks the mode on the deploy screen, next to the start button.
+
+| Team vs Team | Terrorists | Co-op |
+| --- | --- | --- |
+| ![A blue squad and an orange squad in the same house](docs/img/mode-team.webp) | ![Enemies in every room, blue troops at the entrances](docs/img/mode-terrorists.webp) | ![Three squads clearing the same house](docs/img/mode-coop.webp) |
+| Every squad is its own side. The match ends when one side is left. | One player commands every enemy on the map. The others attack. | 2 to 4 players against the map's enemies, each commanding their own squad. |
+
+## Install
 
 1. Run `DK2-PvP-Setup.exe` and choose **Yes**. It puts a **Door Kickers 2 PvP** shortcut on your desktop.
 2. Start the game from that shortcut. It opens the game through Steam and turns the mod on.
-3. Host a private or friends-only co-op game, invite the other player and play a normal mission. The host picks the mode on the deploy screen.
+3. Host a private or friends-only co-op game, invite the other player and play a normal mission.
 
-Both players need the mod and the same version of Door Kickers 2: **1.16.00 (r17295)**.
+Every player needs the mod and the same version of Door Kickers 2: **1.16.00 (r17295)**.
 
 ### "Windows protected your PC"
 
@@ -24,4 +47,4 @@ The program is new and not digitally signed, so Windows does not recognize it. I
 - To remove it, delete the desktop shortcut and the folder `%LOCALAPPDATA%\DK2-PvP`.
 - Prefer not to install? Extract the whole [zip](https://github.com/Dragosh200/dk2-pvp/releases/latest/download/DK2-PvP.zip) and run `loader.exe` from it.
 
-Not affiliated with or endorsed by the developers of Door Kickers 2.
+Not affiliated with or endorsed by the developers of Door Kickers 2. Game artwork belongs to its owners.
