@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://github.com/Dragosh200/dk2-pvp/releases/latest/download/DK2-PvP-Setup.exe"><img src="docs/img/button-download.png" height="54" alt="Download for Windows"></a>
   &nbsp;
-  <a href="https://discord.gg/jDzMYpHvg"><img src="docs/img/button-discord.png" height="54" alt="Join the Discord"></a>
+  <a href="https://discord.gg/X4han8y8YN"><img src="docs/img/button-discord.png" height="54" alt="Join the Discord"></a>
 </p>
 
 <p align="center"><a href="https://dragosh200.github.io/dk2-pvp/"><b>Website with an interactive demo</b></a></p>
