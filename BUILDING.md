@@ -14,7 +14,7 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 
 The results are in `build\`. If the game is not in the default folder of `build.ps1`, set `DK2_DIR` to its folder; without the game, only the test on its maps is skipped. To try your build, put `dist\DK2-PvP\dk2pvp.ini` next to `build\loader.exe` and start the loader. A loader you build also checks this repository for signed updates; for a build that does not, empty `UPDATE_BASE` in `src\update_config.h`.
 
-Compiling v0.4.0 with these versions gives the same `dk2pvp.dll` and `loader.exe`, byte for byte, as the published release: compare the SHA-256 of your files with the release's `update.txt`.
+Compiling v0.4.1 with these versions gives the same `dk2pvp.dll` and `loader.exe`, byte for byte, as the published release: compare the SHA-256 of your files with the release's `update.txt`.
 
 ## Where things are
 

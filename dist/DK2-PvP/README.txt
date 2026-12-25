@@ -58,8 +58,8 @@ For normal co-op the mod can stay on: the host picks CO-OP in the panel. Campaig
 After a test: send dk2pvp.log from every PC. It is rewritten at every start, so copy it first.
 
 What to expect
-- This is a test version: FREE FOR ALL and TEAM VS TEAM have been tried alone with pretended players,
-  but not yet in a match on several PCs. The panel and moving the start areas are new and untested.
+- This is a test version: TERRORISTS has been played on two PCs, FREE FOR ALL and TEAM VS TEAM only alone,
+  with pretended players. Moving the start areas is new and untested.
 - A map has a fixed number of start places; with fewer places than sides everybody may use all of them.
 - In TERRORISTS several attackers are still enemies of each other.
 - The bot is new. It has been tried in TERRORISTS, but not yet in FREE FOR ALL.

@@ -49,7 +49,7 @@ The program is new and not digitally signed, so Windows does not recognize it. I
 
 ## Source code
 
-The complete source of the mod, the loader and the installer is in this repository, under the [MIT License](LICENSE). [BUILDING.md](BUILDING.md) explains how to build it; v0.4.0 built from here is identical to the published files.
+The complete source of the mod, the loader and the installer is in this repository, under the [MIT License](LICENSE). [BUILDING.md](BUILDING.md) explains how to build it; v0.4.1 built from here is identical to the published files.
 
 ## Made entirely with Claude
 

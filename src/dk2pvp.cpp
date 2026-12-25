@@ -660,7 +660,7 @@ static void UpdatePanel(void* gui);
 static void (*oDeployUpdate)(void*);
 static void hDeployUpdate(void* gui) {
     void* gc = *(void**)(g_base + RVA_pGameClient); const void* list = (uint8_t*)gui + OFF_GameGUI_m_deploySlots;
-    uint8_t** it = At<uint8_t**>(list, 8); int n = At<int>(list, 16), blocked = 0, slots = 0; static std::vector<void*> hide; hide.clear();
+    uint8_t** it = At<uint8_t**>(list, 8); int n = At<int>(list, 16), blocked = 0, slots = 0, shown = 0; static std::vector<void*> hide, hidden; hide.clear();   // hidden: by us, until now
     for (int i = 0; g_pvpMode && gc && it && i < n; i++) {
         if (!it[i] || !At<bool>(it[i], OFF_GameGUI_sDeploySlot_isMapSlot)) continue;
         unsigned id = At<unsigned>(it[i], OFF_GameGUI_sDeploySlot_map); void* e = id < MAXID ? (&At<void*>(gc, OFF_GameCommon_m_entityPool))[id] : nullptr;
@@ -670,10 +670,15 @@ static void hDeployUpdate(void* gui) {
         if (At<bool>(e, OFF_Entity_Client_m_bHiddenInFOW)) {
             if (At<void*>(e, OFF_DeploySlot_Client_m_pTrooper) || At<void*>(it[i], OFF_GameGUI_sDeploySlot_pDeployedLink)) ((void (*)(void*))(g_base + RVA_Undeploy))(it[i]);
             owner = 0; blocked++; if (ui) hide.push_back(ui);
-        } else if (!owner && !At<void*>(e, OFF_DeploySlot_Client_m_pTrooper)) { owner = 0xf; if (ui) SetVisible(ui, true); }
+        } else {
+            // The game never shows a slot again by itself, and the state that frees it also sets its owner: only our own list tells.
+            if (!owner && !At<void*>(e, OFF_DeploySlot_Client_m_pTrooper)) owner = 0xf;
+            if (ui && std::find(hidden.begin(), hidden.end(), ui) != hidden.end()) { SetVisible(ui, true); shown++; }
+        }
     }
     static int last = 0; if (blocked != last) Log("deploy screen on this PC: %d of the slots belong to other players", last = blocked);
-    g_allBlocked = slots && blocked == slots;
+    if (shown) Log("deploy screen on this PC: %d slots can be used again and are shown", shown);
+    g_allBlocked = slots && blocked == slots; hidden = hide;
     UpdatePanel(gui);
     oDeployUpdate(gui);
     for (void* ui : hide) if (!At<bool>(ui, OFF_GUI_Item_m_hidden)) SetVisible(ui, false);   // after the game placed and showed it
