@@ -155,7 +155,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
    <a class="btn" href="https://github.com/Dragosh200/dk2-pvp/releases/latest/download/DK2-PvP-Setup.exe"><svg aria-hidden="true"><use href="#dl"/></svg>Download for Windows</a>
    <a class="btn dc" href="https://discord.gg/X4han8y8YN"><svg aria-hidden="true"><use href="#dc"/></svg>Join the Discord</a>
   </div>
-  <small>Free, unofficial mod<span id="ver"></span>. For Door Kickers 2 version 1.16.00 (r17295) on Steam.</small>
+  <small>Free, unofficial mod<span id="ver"></span>. For Door Kickers 2 version 1.16 on Steam, with the update of 23 December 2026.</small>
  </div></div>
 </section>
 
@@ -175,10 +175,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
 </div></section>
 
 <section class="band modes" id="modes"><div class="in">
- <h2>Three ways to play</h2>
- <p>The host picks the mode on the deploy screen, right next to the start button.</p>
+ <h2>Four ways to play</h2>
+ <p>The host sets up the match in a panel on the deploy screen: the mode, who is in which team, and where everybody starts. Start areas can be dragged across the map.</p>
  <article class="mode"><img src="img/mode-team.webp" width="1200" height="750" loading="lazy" alt="A blue squad and an orange squad on opposite sides of a house.">
-  <div><h3>Team vs Team</h3><p>Every player deploys a squad in their own start area, and every squad is its own side. There is no time limit: the match ends when one side is left.</p><p>From 2 players, or alone against a bot</p></div></article>
+  <div><h3>Free for all or Team vs Team</h3><p>In Free for all, every squad is its own side. In Team vs Team, the host chooses the two teams: teammates share what they see and their plans, and win together. There is no time limit: the match ends when one side is left.</p><p>Free for all: 2 to 4 players, or alone against a bot. Teams: 2 vs 2, 2 vs 1 or 3 vs 1</p></div></article>
  <article class="mode"><img src="img/mode-terrorists.webp" width="1200" height="750" loading="lazy" alt="Enemies in every room of an orange house, with blue troops waiting at two entrances.">
   <div><h3>Terrorists</h3><p>One player commands every enemy on the map and deploys nothing. The others have to breach a house where somebody is thinking about every corner.</p><p>One defender, everyone else attacks. Alone, a bot takes either side</p></div></article>
  <article class="mode"><img src="img/mode-coop.webp" width="1200" height="750" loading="lazy" alt="Three squads in different colours clearing the same house.">
@@ -190,20 +190,21 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}
  <ol>
   <li><h3>Install</h3><p>Run DK2-PvP-Setup.exe and choose Yes. It puts a Door Kickers 2 PvP shortcut on your desktop.</p></li>
   <li><h3>Start from the shortcut</h3><p>It opens the game through Steam and turns the mod on. No game file is changed.</p></li>
-  <li><h3>Invite and deploy</h3><p>Host a private or friends-only co-op game, invite the other player and pick a normal mission. Playing alone? Start without inviting anybody and a bot takes the other side.</p></li>
+  <li><h3>Invite and deploy</h3><p>Host a private or friends-only co-op game, invite up to three players and pick a normal mission. Playing alone? Start without inviting anybody and a bot takes the other side.</p></li>
  </ol>
  <div class="btns">
   <a class="btn" href="https://github.com/Dragosh200/dk2-pvp/releases/latest/download/DK2-PvP-Setup.exe"><svg aria-hidden="true"><use href="#dl"/></svg>Download for Windows</a>
   <a class="alt" href="https://github.com/Dragosh200/dk2-pvp/releases/latest/download/DK2-PvP.zip">Or get the zip and run it without installing</a>
  </div>
- <p class="need">Every player needs the mod and the same game version, 1.16.00 (r17295). On any other version the mod does not turn on.</p>
+ <p class="need">Every player needs the mod and the same game version: 1.16 with the update of 23 December 2026. On any other version the mod does not turn on.</p>
 </div></section>
 
 <section class="band faq" id="questions"><div class="in">
- <div><h2>Good to know</h2><p>This is an early test version. It has mostly been tested solo, so reports from full matches between two PCs help the most.</p></div>
+ <div><h2>Good to know</h2><p>This is an early test version. It has mostly been tested solo, so reports from full matches between several PCs help the most.</p></div>
  <div>
   <details open><summary>Windows says "Windows protected your PC"</summary><p>The program is new and not digitally signed, so Windows does not recognize it. If you downloaded it from here and want to run it, choose More info, then Run anyway. Do not turn off your antivirus for it.</p></details>
-  <details><summary>How does the bot work?</summary><p>It fills in when you host alone in Terrorists or Team vs Team; the buttons on the deploy screen choose its side or turn it off. In Terrorists you can command the enemies while the bot attacks with the troops you deploy, or the other way round. It only knows what its own troops see and hear, has no aim or health bonus, and learns from its matches. It is new, and Team vs Team against it still needs testing.</p></details>
+  <details><summary>How do I change where everybody starts?</summary><p>While the setup panel is open, the host sees a label on the map for every start area. Drag a label to move the area, or click it to give it to the next player or team. Areas stay on ground a troop can walk to, and Reset puts them back. This is new in v0.4.0 and has not been tried in a full match yet.</p></details>
+  <details><summary>How does the bot work?</summary><p>It fills in when you host alone in Terrorists or Free for all; the setup panel on the deploy screen chooses its side or turns it off. In Terrorists you can command the enemies while the bot attacks with the troops you deploy, or the other way round. It only knows what its own troops see and hear, has no aim or health bonus, and learns from its matches. It is new, and Free for all against it still needs testing.</p></details>
   <details><summary>What does the mod do to my game?</summary><p>It is a native code mod, loaded into the running game's memory with the same rights as the game. No game file is changed. Only install it if you trust this page.</p></details>
   <details><summary>Can I still play without it?</summary><p>Yes. Start the game from Steam as usual and the mod stays off.</p></details>
   <details><summary>How does it update?</summary><p>At start, the loader checks GitHub for a new version and installs it only if its signature is valid. Your settings in <code>dk2pvp.ini</code> are kept.</p></details>
