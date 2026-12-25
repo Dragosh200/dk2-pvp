@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+build/*
+!build/.gitkeep
+dist/*
+!dist/DK2-PvP/
+dist/DK2-PvP/*
+!dist/DK2-PvP/README.txt
+!dist/DK2-PvP/dk2pvp.ini
+*.key
+tools/db.pkl

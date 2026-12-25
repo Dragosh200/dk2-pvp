@@ -47,6 +47,10 @@ The program is new and not digitally signed, so Windows does not recognize it. I
 - To remove it, delete the desktop shortcut and the folder `%LOCALAPPDATA%\DK2-PvP`.
 - Prefer not to install? Extract the whole [zip](https://github.com/Dragosh200/dk2-pvp/releases/latest/download/DK2-PvP.zip) and run `loader.exe` from it.
 
+## Source code
+
+The complete source of the mod, the loader and the installer is in this repository, under the [MIT License](LICENSE). [BUILDING.md](BUILDING.md) explains how to build it; v0.4.0 built from here is identical to the published files.
+
 ## Made entirely with Claude
 
 Everything here was made with [Claude](https://claude.com), Anthropic's AI: the mod, the installer and the website. I don't take any credit for it. I'm just happy that it turned out to be possible.
